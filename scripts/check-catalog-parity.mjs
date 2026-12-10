@@ -58,8 +58,8 @@ if (catalog.endpoint !== "https://mcp.kept.do/mcp") fail("snapshot endpoint must
 if (catalog.notEndpoint !== "https://mcp.enterprise.kept.do/mcp") {
   fail("snapshot must name the enterprise endpoint as not this plugin");
 }
-if (catalog.counts.full !== 86) fail(`full count ${catalog.counts.full}, expected 86`);
-if (catalog.counts.default !== 80) fail(`default count ${catalog.counts.default}, expected 80`);
+if (catalog.counts.full !== 109) fail(`full count ${catalog.counts.full}, expected 109`);
+if (catalog.counts.default !== 87) fail(`default count ${catalog.counts.default}, expected 87`);
 if (typeof catalog.unpublished !== "boolean") {
   fail("snapshot unpublished must be an explicit boolean");
 }
@@ -70,14 +70,22 @@ if (!/^[a-f0-9]{40}$/.test(catalog.source?.commit ?? "") || catalog.source?.file
 const tools = catalog.tools;
 const names = tools.map((tool) => tool.name);
 if (new Set(names).size !== names.length) fail("duplicate tool names in snapshot");
-if (names.length !== 86) fail(`snapshot tools ${names.length}, expected 86`);
+if (names.length !== 109) fail(`snapshot tools ${names.length}, expected 109`);
 
 const defaultOn = tools.filter((tool) => tool.defaultOff !== true).map((tool) => tool.name);
-if (defaultOn.length !== 80) fail(`default-on tools ${defaultOn.length}, expected 80`);
+if (defaultOn.length !== 87) fail(`default-on tools ${defaultOn.length}, expected 87`);
 
 const jobTools = catalog.gated.cloudAgentsMcp.tools;
 const searchDocs = catalog.gated.selfKnowledge.tool;
-const expectedOff = new Set([...jobTools, searchDocs]);
+const featureGates = { goalBuilder: 4, activity: 1, tables: 2, notesDiscovery: 2, notesOrganization: 5, goalAutoLink: 1, memoryLifecycle: 1 };
+const gatedNames = [...jobTools, searchDocs];
+for (const [family, count] of Object.entries(featureGates)) {
+  const gate = catalog.gated[family];
+  if (!gate || gate.tools?.length !== count || gate.hiddenAs !== "unknown_tool") fail("invalid gate " + family);
+  else gatedNames.push(...gate.tools);
+}
+const expectedOff = new Set(gatedNames);
+if (expectedOff.size !== 22 || gatedNames.length !== expectedOff.size || gatedNames.some(name => !names.includes(name))) fail("gate membership differs from catalog");
 for (const tool of tools) {
   const off = expectedOff.has(tool.name);
   if (tool.defaultOff !== off) fail(`${tool.name} defaultOff=${tool.defaultOff}, expected ${off}`);
@@ -89,6 +97,7 @@ for (const tool of tools) {
   }
 }
 
+if (catalog.unpublished === true && catalog.deploymentVerification) fail("unpublished catalog cannot claim a deployment receipt");
 if (catalog.unpublished === false) {
   if (catalog.deploymentVerification !== "catalog/deployment-verification.json") {
     fail("published catalog requires the exact live discovery receipt");
@@ -101,7 +110,7 @@ if (catalog.unpublished === false) {
       })).sort((a, b) => a.name.localeCompare(b.name));
       const digest = createHash("sha256").update(canonical(descriptors)).digest("hex");
       if (verified.pass !== true || verified.endpoint !== catalog.endpoint
-          || verified.defaultTools !== 80 || verified.fullCatalogEnabled !== false
+          || verified.defaultTools !== 87 || verified.fullCatalogEnabled !== false
           || !/^[a-f0-9]{40}$/.test(verified.sourceCommit ?? "")
           || verified.catalogSourceCommit !== catalog.source.commit
           || canonical(verified.catalogInputSHA256) !== canonical(catalog.source.files)
@@ -154,8 +163,8 @@ if (!Array.isArray(createHabit.inputSchema.required) || [...createHabit.inputSch
   fail("kept_create_habit must keep legacy required title,category");
 }
 
-mustInclude(readme, "80 tools");
-mustInclude(readme, "86");
+mustInclude(readme, "87 tools");
+mustInclude(readme, "109");
 mustInclude(readme, "https://mcp.kept.do/mcp");
 mustInclude(readme, "/reload-plugins --force");
 mustInclude(readme, "health:read");

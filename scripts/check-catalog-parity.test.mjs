@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, copyFileSync, rmSync } from "node:fs";
@@ -17,8 +18,17 @@ function check(mutate) {
       copyFileSync(join(root, file), join(fixture, file));
     }
     const catalog = structuredClone(source);
-    const verified = JSON.parse(readFileSync(join(root, "catalog/deployment-verification.json"), "utf8"));
+    // Each fixture chooses its publication state independently of the checked-in snapshot.
+    delete catalog.deploymentVerification;
+    const canonical = x => Array.isArray(x) ? `[${x.map(canonical)}]` : x && typeof x === "object"
+      ? `{${Object.keys(x).sort().map(k => JSON.stringify(k) + ":" + canonical(x[k])).join(",")}}` : JSON.stringify(x);
+    const wire = source.tools.filter(t => !t.defaultOff).map(({name,description,inputSchema,annotations}) =>
+      ({name,description,inputSchema,annotations})).sort((a,b) => a.name.localeCompare(b.name));
+    const verified = { pass: true, endpoint: source.endpoint, defaultTools: source.counts.default,
+      fullCatalogEnabled: false, sourceCommit: "a".repeat(40), catalogSourceCommit: source.source.commit,
+      catalogInputSHA256: source.source.files, descriptorSHA256: createHash("sha256").update(canonical(wire)).digest("hex") };
     mutate(catalog, verified);
+    if (catalog.unpublished === false) catalog.deploymentVerification = "catalog/deployment-verification.json";
     writeFileSync(join(fixture, "catalog/consumer-mcp.json"), JSON.stringify(catalog));
     writeFileSync(join(fixture, "catalog/deployment-verification.json"), JSON.stringify(verified));
     const env = { ...process.env };
@@ -81,4 +91,14 @@ test("parity rejects wrong endpoint, duplicate tools, identity arguments and mis
     const result = check(mutate);
     assert.notEqual(result.status, 0, result.stdout);
   }
+});
+
+test("the September publication cannot authorize the December candidate", () => {
+  const historical = JSON.parse(readFileSync(join(root, "catalog/deployment-verification-2026-09-08.json"), "utf8"));
+  assert.equal(historical.defaultTools, 80);
+  assert.notEqual(check((candidate, receipt) => { candidate.unpublished = false; Object.assign(receipt, historical); }).status, 0);
+});
+
+test("each optional family must retain its own membership", () => {
+  assert.notEqual(check(candidate => { candidate.gated.memoryLifecycle.tools = ["kept_unlink_goal_item"]; }).status, 0);
 });

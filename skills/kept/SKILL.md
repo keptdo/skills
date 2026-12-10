@@ -145,3 +145,8 @@ Do not recite the tool list.
   or `account_id` as a tool argument.
 - There is no MCP delete tool. Prefer archive and forget. Account deletion is only in
   the Kept apps.
+
+
+## Optional account tools
+
+Use the tools advertised by the current connection. Notes discovery adds folder creation and editing. Notes organization adds Tidy, receipt reads, Undo and the filing queue. Tables read and edit require Tables availability. When goal auto-link is enabled, `kept_unlink_goal_item` removes a link Kept made. With Memory lifecycle enabled, ask for `include_suggested: true` in `kept_recall` only for an explicit review. Use `kept_confirm_memory` only after the person approves the suggested fact. Goal Builder and Activity remain reserved.

@@ -4,10 +4,73 @@
   "endpoint": "https://mcp.kept.do/mcp",
   "notEndpoint": "https://mcp.enterprise.kept.do/mcp",
   "counts": {
-    "full": 86,
-    "default": 80
+    "full": 109,
+    "default": 87
   },
   "gated": {
+    "goalBuilder": {
+      "availability": "reserved",
+      "hiddenAs": "unknown_tool",
+      "tools": [
+        "kept_build_goal",
+        "kept_complete_goal_milestone",
+        "kept_get_goal_markdown",
+        "kept_log_goal_entry"
+      ]
+    },
+    "activity": {
+      "availability": "reserved",
+      "hiddenAs": "unknown_tool",
+      "tools": [
+        "kept_list_activity"
+      ]
+    },
+    "tables": {
+      "availability": "deployment",
+      "requires": "Tables installed and enabled",
+      "hiddenAs": "unknown_tool",
+      "tools": [
+        "kept_table_edit",
+        "kept_table_read"
+      ]
+    },
+    "notesDiscovery": {
+      "availability": "account",
+      "flag": "notesDiscoveryV1",
+      "hiddenAs": "unknown_tool",
+      "tools": [
+        "kept_create_note_folder",
+        "kept_update_note_folder"
+      ]
+    },
+    "notesOrganization": {
+      "availability": "account",
+      "flag": "notesOrganizationV1",
+      "hiddenAs": "unknown_tool",
+      "tools": [
+        "kept_get_note_filing_receipt",
+        "kept_list_note_filing_receipts",
+        "kept_list_notes_needing_filing",
+        "kept_tidy_notes",
+        "kept_undo_note_filing"
+      ]
+    },
+    "goalAutoLink": {
+      "availability": "account",
+      "flag": "goalAutoLinkV1",
+      "hiddenAs": "unknown_tool",
+      "tools": [
+        "kept_unlink_goal_item"
+      ]
+    },
+    "memoryLifecycle": {
+      "availability": "account",
+      "flag": "memoryLifecycleV1",
+      "hiddenAs": "unknown_tool",
+      "tools": [
+        "kept_confirm_memory"
+      ]
+    },
     "cloudAgentsMcp": {
       "env": "FEATURE_CLOUD_AGENTS_MCP",
       "enabledValue": "1",
@@ -76,21 +139,39 @@
     "kept_reorder_habit_groups"
   ],
   "source": {
-    "commit": "32911df3b381b20963c974031edb9f4e4c1f3d06",
+    "commit": "fafcc0944785ba9f2dd1f0bcb91091fddbd2d8dc",
     "filesMatchCommit": true,
     "note": "Every catalog input matches this commit; deployed discovery is verified separately.",
     "files": {
-      "apps/mcp/src/tools/catalog.ts": "a856a7780d9e2a457c1791d21120b8b9884e44fff67072112e09c0bf3cae8448",
-      "apps/mcp/src/tools/catalog-extra.ts": "433ebb6ec8fa25bbcd039fe53082923084523ccb3351ba5060f65b98ac75051e",
-      "apps/mcp/src/tools/catalog-parity.ts": "5df239b586755248b10cbb961f1e8adb91c061d21ffe061d150804f5adae341d",
+      "apps/mcp/src/tools/catalog.ts": "0abd25a30e327fd29a6a37ce072760a5092440e47e6bd42efc74d020bb4fd3dc",
+      "apps/mcp/src/mcp-server.ts": "8a1afce5a605db02f513d2994e4133e62e497906d839d37b2314739db463d2e6",
+      "apps/mcp/src/tools/note-feature-tools.ts": "921255b304a550481472d1e817239da0e3939b43928bb96f97f58c208a11d53a",
+      "apps/mcp/src/tools/goal-builder.ts": "c05dd9386b0c7453c16a69386d6ce093f8cc9cb8b8694cbf70f96d4c4f3275fc",
+      "apps/mcp/src/tools/shared.ts": "ef6f65fc275ac0d196564bf1a8b40b835ad5ef1289f2052a82a69bebe2e378f7",
+      "packages/server-core/src/notes/table-agent.ts": "b6c176a89b20f06a1cecadf7dbfa36f8b63b7eb03b77a733ad11d45603af2da8",
+      "packages/shared/src/documents.ts": "16f988260553e163e61378c1ce61962fbcad59d763888b12830a6c59add0adfe",
+      "packages/shared/src/goal-links.ts": "1967060d8340ab6350e8e2522324f275206a5b3d9d6362fda5f6ea448130e41b",
+      "packages/shared/src/goal-builder.ts": "7a028be908d5bfd339d8da7384dee3e706ac383e95355ce54faf51b5d0245142",
+      "packages/shared/src/tasks-assignee.ts": "bcedf157f8cf591b3f11a6b4151744c95ed2218fc014d29c1699fbd254bb72f2",
+      "packages/shared/src/flagships.ts": "1e088ce8d8de04843a998cdca8f28d2bc22c2c70addebe4ba42f2b8e2b4483f7",
+      "packages/shared/src/tables.ts": "27c01a6e2973f0a662a4ed308b87073ec3833f835d4b2cab6f7b4fda75b64244",
+      "apps/mcp/src/tools/catalog-extra.ts": "4b4982efee3b53ef8a8b825c2b7ffef13edaa64f469db58c9aa468fb1951a7e2",
+      "apps/mcp/src/tools/catalog-subpages.ts": "98bf6726e99bf918d634b5fc34b92ef6ed3e39590960955240c4479d780e6f4d",
+      "apps/mcp/src/tools/catalog-collab.ts": "11e9f33e06a1cbaad675b69399562ba9e319d439d01a4bb1d6fcf8638e08495e",
+      "apps/mcp/src/tools/catalog-tables.ts": "8b969842450d2d3a049d27549755c01b514bbda2c3a2d577319a7c0a17a4b681",
+      "apps/mcp/src/tools/catalog-note-filing.ts": "9287d2448678c2f33e966f4b17a980e19cefaac7a1426f3ebb9c6a9a2c56b319",
+      "apps/mcp/src/tools/catalog-rem2-goals.ts": "e6ef45064cd0e61c07a8c7577535952c60e3e430ef6e8fbd34c5f97ad5589020",
+      "apps/mcp/src/tools/catalog-rem2-today.ts": "ef7bdd5d94f52a74d833b8c926fa259ef6e27115fcf13424273ca5fab69546de",
+      "apps/mcp/src/tools/catalog-memory-review.ts": "8ad784075ea1dcb7d8fdf3af049c5220ad8fbe0c6432368907d9a83535149bf3",
+      "apps/mcp/src/tools/catalog-parity.ts": "a87c19871a4bf57b8adb8fdc1c9b6ed8e1b42fd93ce6fe7ca2dd921259a02add",
       "apps/mcp/src/tools/catalog-jobs.ts": "fc6980f8768af0917c914b4110379d61114ad2c0229b0a6f0194c883dc5eb9f4",
-      "apps/mcp/src/tools/catalog-ranges.ts": "4bd647d0766b462b5c39648458abc656b6cfde87518ee916f9f691663314b034",
-      "apps/mcp/src/tools/registry.ts": "0cafab9b0b637b0bb4425168568a27ba2d743d0ff8cb1bc7be9fbd2391d6394f",
+      "apps/mcp/src/tools/catalog-ranges.ts": "a8b03e2d606bb72b0efed49b5348e56138b1cc1ecd3bfb608613b4d9cf3b3fb1",
+      "apps/mcp/src/tools/registry.ts": "5d4c3344227726fa395492da730bd51b370dc949387edfe327c68649b083ab59",
       "apps/mcp/src/auth/scopes.ts": "499ef5f0f26448274b57fc930c118e3293b55fc0f2c575d564b2ccff7fc4bd0a",
-      "apps/mcp/README.md": "c5ea987ef1eb5d703aa63b447279f01f683934ad861bd3f3a283ddcbca051e85",
-      "apps/mcp/test/unit/catalog-complete.test.ts": "e8f611002981f9be5f6d632debb3493310160a2cfdb3b003f9c4b73ba6f830e0",
-      "apps/web/lib/marketing/agent-setup-prompt.ts": "2e2865873eab32d873b3a8a19ed0f3584bf40338680b18cf8c0f6c297cf51ff7",
-      "packages/shared/src/tool-manifest.mjs": "6d8c8d689c57f4ad869f6b49430233759f0eb42f5a30a79df21e4b53cf9e8779",
+      "apps/mcp/README.md": "5816ec080bcd8e285e2ed25b525ab026ffb925a9112136725a2883ad96b891d9",
+      "apps/mcp/test/unit/catalog-complete.test.ts": "d55a6aa3de6c03dadf111c4b87fd995c2f78cae66d765c5be3d6be03639a924d",
+      "apps/web/lib/marketing/agent-setup-prompt.ts": "b800b8e712af407ce740b8888d114471454700248805aaed75d6e01c4e723eb5",
+      "packages/shared/src/tool-manifest.mjs": "2bfd00bc75ded086b42ff7c4443cca00252c3fe4427a1e7db88f0054293cc467",
       "packages/shared/src/habit-groups.ts": "30fec5a44a66d92fa5815ed69dacb55a2958699419aa04a7a1eb1dfab78757b4"
     }
   },
@@ -98,7 +179,7 @@
     {
       "name": "kept_get_today",
       "title": "Get the day's snapshot",
-      "description": "Read the user's day at a glance for a date: events, habits with done state, the day's plan, sleep and mood. The one-call context block for grounding any day-specific answer.",
+      "description": "Read the user's day at a glance for a date: events, habits with done state, the day's plan, sleep and mood, plus each priority's card title, grounded reasons, suggested slot and sentence, and suggested steps when available.",
       "requiredScopes": [
         "plan:read"
       ],
@@ -219,7 +300,7 @@
     {
       "name": "kept_read_note",
       "title": "Read a note",
-      "description": "Read one of the user's notes in full by id, including tasks linked to it (find the note first with kept_search_notes).",
+      "description": "Read one of the user's notes by id, including linked tasks and the page it sits under (parent, or null when it is top-level). Private content may be withheld. Find the note first with kept_search_notes.",
       "requiredScopes": [
         "notes:read"
       ],
@@ -266,7 +347,7 @@
     {
       "name": "kept_get_goal",
       "title": "Get a goal",
-      "description": "Read one life goal by id, with its linked habits. grounded_progress is its declared fraction or null; a stored progress number with another metric_source is not a declaration or proof of achievement.",
+      "description": "Read one life goal by id, with its linked habits. target_value is in whole units of target_unit (5000 USD is $5,000), the unit kept_update_goal takes, and target is that amount in words. grounded_progress is its declared fraction or null; a stored progress number with another metric_source is not a declaration or proof of achievement.",
       "requiredScopes": [
         "goals:read"
       ],
@@ -476,6 +557,10 @@
             "minLength": 1,
             "description": "What to recall about the user"
           },
+          "include_suggested": {
+            "type": "boolean",
+            "description": "Include matching memory candidates for explicit review"
+          },
           "limit": {
             "type": "integer",
             "minimum": 1,
@@ -648,7 +733,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "A life-area label or key from kept_list_areas. An unknown value stays on the task as written but does not declare a new area; the person declares areas in Kept."
           },
           "priority": {
             "type": "string",
@@ -670,6 +756,18 @@
               }
             ],
             "description": "Due date YYYY-MM-DD"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional exact deadline as RFC 3339 with an offset. Kept derives its due date in the user's profile timezone."
           },
           "why": {
             "anyOf": [
@@ -746,6 +844,59 @@
               "idempotency_key"
             ],
             "additionalProperties": false
+          },
+          "recurrence": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "v": {
+                    "type": "number",
+                    "const": 1
+                  },
+                  "freq": {
+                    "type": "string",
+                    "enum": [
+                      "daily",
+                      "weekly",
+                      "monthly",
+                      "yearly"
+                    ]
+                  },
+                  "interval": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 99
+                  },
+                  "weekdays": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 7
+                    },
+                    "minItems": 1,
+                    "maxItems": 7
+                  },
+                  "day": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 31
+                  }
+                },
+                "required": [
+                  "v",
+                  "freq",
+                  "interval"
+                ],
+                "additionalProperties": false,
+                "description": "Repeat rule, only when the user says the task repeats: {\"v\":1,\"freq\":\"daily|weekly|monthly|yearly\",\"interval\":1-99,\"weekdays\":[1-7]} with ISO weekdays (Monday = 1, weekly only), e.g. every Thursday = {\"v\":1,\"freq\":\"weekly\",\"interval\":1,\"weekdays\":[4]}. Kept makes the next occurrence when this one is completed; an undated repeating task is dated to its first occurrence."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Repeat rule, only when the user says the task repeats: {\"v\":1,\"freq\":\"daily|weekly|monthly|yearly\",\"interval\":1-99,\"weekdays\":[1-7]} with ISO weekdays (Monday = 1, weekly only), e.g. every Thursday = {\"v\":1,\"freq\":\"weekly\",\"interval\":1,\"weekdays\":[4]}. Kept makes the next occurrence when this one is completed; an undated repeating task is dated to its first occurrence."
           }
         },
         "required": [
@@ -1148,6 +1299,35 @@
       }
     },
     {
+      "name": "kept_confirm_memory",
+      "title": "Confirm a suggested memory",
+      "description": "Confirm a suggested memory after the person approves it. Use the candidate id from an explicit suggested-memory recall.",
+      "requiredScopes": [
+        "memory:write"
+      ],
+      "annotations": {
+        "title": "Confirm a suggested memory",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "kept_forget",
       "title": "Forget a memory",
       "description": "Forget a memory by id (find it with kept_recall). This is a reversible soft-archive, not a hard delete — the memory can be restored.",
@@ -1180,7 +1360,7 @@
     {
       "name": "kept_update_task",
       "title": "Update a task",
-      "description": "Edit one of the user's tasks: title, priority, due date, area, description, why, or labels. Find the id with kept_list_tasks. Pass only the fields you're changing; pass null for due/area to clear them.",
+      "description": "Edit one of the user's tasks: title, priority, due date or exact deadline, area, description, why, labels, plan_snooze_until, or its repeat (recurrence). Find the id with kept_list_tasks. Pass only the fields you're changing; null due_at clears only the time, while null due clears the date and time. plan_snooze_until keeps a task out of the user's Top 3 until that date and is the user's own call: it is accepted from the user's own session and refused for an agent.",
       "requiredScopes": [
         "tasks:write"
       ],
@@ -1224,6 +1404,18 @@
               }
             ],
             "description": "YYYY-MM-DD or null to clear"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "RFC 3339 deadline with an offset, or null to clear only the time"
           },
           "area": {
             "anyOf": [
@@ -1272,6 +1464,71 @@
                 "type": "null"
               }
             ]
+          },
+          "plan_snooze_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "YYYY-MM-DD · keep this task out of Top 3 until this date, or null to bring it back now"
+          },
+          "recurrence": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "v": {
+                    "type": "number",
+                    "const": 1
+                  },
+                  "freq": {
+                    "type": "string",
+                    "enum": [
+                      "daily",
+                      "weekly",
+                      "monthly",
+                      "yearly"
+                    ]
+                  },
+                  "interval": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 99
+                  },
+                  "weekdays": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 7
+                    },
+                    "minItems": 1,
+                    "maxItems": 7
+                  },
+                  "day": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 31
+                  }
+                },
+                "required": [
+                  "v",
+                  "freq",
+                  "interval"
+                ],
+                "additionalProperties": false,
+                "description": "Repeat rule, only when the user says the task repeats: {\"v\":1,\"freq\":\"daily|weekly|monthly|yearly\",\"interval\":1-99,\"weekdays\":[1-7]} with ISO weekdays (Monday = 1, weekly only), e.g. every Thursday = {\"v\":1,\"freq\":\"weekly\",\"interval\":1,\"weekdays\":[4]}. Kept makes the next occurrence when this one is completed; an undated repeating task is dated to its first occurrence."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Repeat rule (same shape as kept_create_task), or null to stop repeating. Placement: an agent needs to hold and own the task."
           }
         },
         "required": [
@@ -1312,7 +1569,7 @@
     {
       "name": "kept_update_note",
       "title": "Update a note",
-      "description": "Edit one of the user's notes: title, body, tags, or life-area folder. Find the id with kept_search_notes. Pass only the fields you're changing.",
+      "description": "Edit one of the user's notes: title, body, tags, life-area folder, Star state, or the page it sits under. Find the id with kept_search_notes. Pass only the fields you're changing. To move a note inside another page pass parent_id (null makes it top-level) together with expected_parent_id, the parent kept_read_note returned (null if it was top-level); the move lands only if that is still its parent, and a page can never go inside itself or its own subpages.",
       "requiredScopes": [
         "notes:write"
       ],
@@ -1371,6 +1628,34 @@
                 "type": "null"
               }
             ]
+          },
+          "starred": {
+            "type": "boolean",
+            "description": "Star or unstar this note at the top of Notes"
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Move under this page (a note id you own), or null to make it top-level"
+          },
+          "expected_parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Required with parent_id: the note's current parent as you read it, or null"
           }
         },
         "required": [
@@ -1506,7 +1791,8 @@
             "type": [
               "number",
               "null"
-            ]
+            ],
+            "description": "In whole units of the goal's target unit, as kept_get_goal shows it: 6000 for $6,000, never cents."
           },
           "targetDate": {
             "anyOf": [
@@ -1591,6 +1877,45 @@
       }
     },
     {
+      "name": "kept_unlink_goal_item",
+      "title": "Unlink an item from its goal",
+      "description": "Remove a link Kept added between an item and a goal, and prevent Kept from linking that item again. Use the kind and id from kept_get_goal.",
+      "requiredScopes": [
+        "goals:write"
+      ],
+      "annotations": {
+        "title": "Unlink an item from its goal",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "task",
+              "note",
+              "habit",
+              "event"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "kept_create_habit",
       "title": "Create a habit",
       "description": "Create exactly ONE approved habit. Use kept_list_habits first and update a matching habit instead of duplicating it. New callers should include a stable idempotency key plus the cue, target, worst-day minimum, recovery, and review design; the legacy title/category shape remains supported.",
@@ -1625,7 +1950,8 @@
               "Non-negotiables",
               "Training",
               "Evening"
-            ]
+            ],
+            "description": "Part of day: Morning, Non-negotiables (any time of day), or Evening. Training is a legacy value kept only for existing habits; never choose it for a new habit, and keep it when an existing habit already has it."
           },
           "kind": {
             "type": "string",
@@ -1878,7 +2204,8 @@
               "Non-negotiables",
               "Training",
               "Evening"
-            ]
+            ],
+            "description": "Part of day: Morning, Non-negotiables (any time of day), or Evening. Training is a legacy value kept only for existing habits; never choose it for a new habit, and keep it when an existing habit already has it."
           },
           "kind": {
             "type": "string",
@@ -2231,6 +2558,129 @@
         "required": [
           "id",
           "date"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_today_close_plan",
+      "title": "Close today's plan",
+      "description": "Close the user's Top 3 plan for a date. Supply tomorrow or let_go for every unfinished priority; completed priorities are recorded as done from Kept's task state.",
+      "requiredScopes": [
+        "tasks:write"
+      ],
+      "annotations": {
+        "title": "Close today's plan",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "outcomes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "tomorrow",
+                "let_go"
+              ]
+            },
+            "propertyNames": {
+              "format": "uuid"
+            }
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "outcomes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_today_reopen_plan",
+      "title": "Reopen today's plan",
+      "description": "Reopen the user's previously closed Top 3 plan for a date. The closure record remains as history and records the reopen time.",
+      "requiredScopes": [
+        "tasks:write"
+      ],
+      "annotations": {
+        "title": "Reopen today's plan",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "date"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_priority_comment_add",
+      "title": "Add a priority comment",
+      "description": "Add a comment to one priority card in the user's Top 3 for a date. The comment is anchored to that task within the day's Top 3 block.",
+      "requiredScopes": [
+        "notes:write"
+      ],
+      "annotations": {
+        "title": "Add a priority comment",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      },
+      "defaultOff": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "priority_task_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10000
+          }
+        },
+        "required": [
+          "date",
+          "priority_task_id",
+          "body"
         ],
         "additionalProperties": false
       }
@@ -2642,6 +3092,41 @@
       }
     },
     {
+      "name": "kept_list_activity",
+      "title": "List changes by Kept",
+      "description": "List the content-free record of changes Kept made to the user's notes, with an opaque cursor and optional owned run detail. Note text and titles are not returned.",
+      "requiredScopes": [
+        "notes:read"
+      ],
+      "annotations": {
+        "title": "List changes by Kept",
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "kept_decisions_about",
       "title": "Decisions about",
       "description": "Recall the DECISIONS the user recorded about a project, topic, or person — newest first, with the verbatim rationale. Use for 'why did we go with X' / 'why didn't we pick A'; keyword search can't find these (the note said 'relational shape', not 'Mongo').",
@@ -2767,7 +3252,7 @@
     {
       "name": "kept_note_chips",
       "title": "Note chips",
-      "description": "Read a note's chips — the entities the Structurer linked to it, with confidence and auto/manual source. The 'what does Kept think this note is about' view.",
+      "description": "Read a note's chips: the small, curated set of entities Kept surfaces for this note (normally three, never more than five automatic, plus every manual Keep), each with confidence, quality, and auto/manual source. The 'what does Kept think this note is about' view, not the full internal knowledge graph.",
       "requiredScopes": [
         "notes:read"
       ],
@@ -3834,6 +4319,1741 @@
       }
     },
     {
+      "name": "kept_create_subpage",
+      "title": "Create a subpage",
+      "description": "Create a new page inside one of the user's notes (a subpage). It is an ordinary note listed under its parent in Kept, filed in the parent's folder, and the parent's own text is left exactly as it is. Generate one UUID creation_id for the intended page, persist it, and reuse it unchanged on a retry: a retry returns the same page with created=false instead of making a second one. Find the parent id with kept_search_notes.",
+      "requiredScopes": [
+        "notes:write"
+      ],
+      "annotations": {
+        "title": "Create a subpage",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parent_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The page this one goes under (a note id you own)"
+          },
+          "creation_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Caller-persisted UUID for this new page. Reuse it unchanged on a retry; a new value means a new page."
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "Optional Markdown for the new page; omit for an empty page"
+          }
+        },
+        "required": [
+          "parent_id",
+          "creation_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_list_note_children",
+      "title": "List subpages",
+      "description": "List the subpages directly inside one of the user's notes, oldest first, up to 100 at a time. Pass the next_cursor you were given to continue; next_cursor is null on the last page. Returns ids and titles only; read one with kept_read_note.",
+      "requiredScopes": [
+        "notes:read"
+      ],
+      "annotations": {
+        "title": "List subpages",
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parent_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "next_cursor from the previous page"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "parent_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_list_shared_notes",
+      "title": "List shared notes",
+      "description": "List notes shared in Kept: notes other people invited the user into, and the user's own notes that have other people in them. Returns each note's id, title, who shared it (a first name, or you), the user's role, how many people are in it, and when it last changed. It never returns the words of a note someone else owns; open a shared note in Kept to read or edit it. Sharing a note shares that note only, not the pages inside it.",
+      "requiredScopes": [
+        "notes:read"
+      ],
+      "annotations": {
+        "title": "List shared notes",
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "with_me",
+              "by_me",
+              "all"
+            ],
+            "description": "with_me: notes other people shared with the user · by_me: the user's notes that have other people in them · all (default): both"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_list_note_collaborators",
+      "title": "List note collaborators",
+      "description": "List who is in one shared note: the owner and every person invited into it, by first name and role, with when each joined. For the note's owner it also lists invitations not yet accepted, with each address masked. Works for a note the user owns or was invited into; find ids with kept_list_shared_notes. Inviting and removing people happen in Kept.",
+      "requiredScopes": [
+        "notes:read"
+      ],
+      "annotations": {
+        "title": "List note collaborators",
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A note id from kept_list_shared_notes"
+          }
+        },
+        "required": [
+          "note_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_table_read",
+      "title": "Read a table",
+      "description": "Read one table in one of the user's notes: its properties (ids, names, types, select options, source_digest of all stored values), its saved views, and one page of rows in the order a saved view shows them. A table is a note block with typed properties and saved Table, List and Board views. Pass note_id; pass table_id when the note holds more than one (the answer lists them). Rows come back as stored values keyed by property id, so a value you read is the base an edit must send back. Rows are paged: pass next_cursor back as cursor. view_id applies a saved view; the default view is used otherwise. Read-only; a table from a newer version of Kept is returned as its plain cells with read_only set.",
+      "requiredScopes": [
+        "notes:read"
+      ],
+      "annotations": {
+        "title": "Read a table",
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The note that holds the table"
+          },
+          "table_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The table's id. Optional when the note holds exactly one table; otherwise the answer lists them."
+          },
+          "view_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "A saved view to apply. Defaults to the table's default view."
+          },
+          "cursor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000,
+            "description": "Pass back the next_cursor you were given to read the next page of rows"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Rows per page, up to 100. Default 50."
+          }
+        },
+        "required": [
+          "note_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_table_edit",
+      "title": "Edit a table",
+      "description": "Change one table in one of the user's notes with ID-addressed commands: set a cell, insert, move or delete a row, add, change, move or remove a property, and create, change or delete a saved view. Read the table with kept_table_read first and use the ids, revisions and values it gave you. Generate one operation_id (a UUID) for the intended change, keep it, and reuse it unchanged on a retry: a retry returns the original result and never adds a row twice, and reusing it with different commands is refused. Commands are checked in order and commit atomically; a refusal names the failed command's index and lands no commands. Value shapes: title and text are arrays of runs like [{\"t\":\"words\"}]; number is a decimal string like \"12.5\"; select is an option id; multi_select is an array of option ids; date is YYYY-MM-DD; checkbox is true (null clears it); link is an http, https or mailto address. For table.cell_set, base is the value you read for that cell (null if empty). Property and view commands carry expected_rev from the read. For a type change, send expected_source_digest from the property's source_digest in kept_table_read; if values changed since or the digest is missing, the answer is stale_preview, so read again before retrying. A cell someone else changed first is refused as cell_conflict and nothing is overwritten. Shared notes and tables from a newer version of Kept cannot be edited here.",
+      "requiredScopes": [
+        "notes:write"
+      ],
+      "annotations": {
+        "title": "Edit a table",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The note that holds the table"
+          },
+          "table_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The table's id, from kept_table_read"
+          },
+          "operation_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "One UUID for this intended change. Generate it once, keep it, and reuse it unchanged if you retry: a retry returns the original result and never adds a row twice. Reusing it with different commands is refused."
+          },
+          "commands": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "table.update"
+                    },
+                    "expected_rev": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "default_view_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "expected_rev"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "table.cell_set"
+                    },
+                    "row_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "property_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "base": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "t": {
+                                "type": "string"
+                              },
+                              "marks": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "enum": [
+                                    "bold",
+                                    "italic",
+                                    "underline",
+                                    "strike",
+                                    "mark",
+                                    "code",
+                                    "link"
+                                  ]
+                                }
+                              },
+                              "href": {
+                                "type": "string"
+                              },
+                              "color": {
+                                "type": "string",
+                                "enum": [
+                                  "ink",
+                                  "sage",
+                                  "clay",
+                                  "sky",
+                                  "blush",
+                                  "mist"
+                                ]
+                              },
+                              "refs": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "t"
+                            ],
+                            "additionalProperties": true
+                          }
+                        },
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "t": {
+                                "type": "string"
+                              },
+                              "marks": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "enum": [
+                                    "bold",
+                                    "italic",
+                                    "underline",
+                                    "strike",
+                                    "mark",
+                                    "code",
+                                    "link"
+                                  ]
+                                }
+                              },
+                              "href": {
+                                "type": "string"
+                              },
+                              "color": {
+                                "type": "string",
+                                "enum": [
+                                  "ink",
+                                  "sage",
+                                  "clay",
+                                  "sky",
+                                  "blush",
+                                  "mist"
+                                ]
+                              },
+                              "refs": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "t"
+                            ],
+                            "additionalProperties": true
+                          }
+                        },
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "row_id",
+                    "property_id",
+                    "base",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "table.row_insert"
+                    },
+                    "row_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "after_row_id": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "props": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "t": {
+                                  "type": "string"
+                                },
+                                "marks": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "enum": [
+                                      "bold",
+                                      "italic",
+                                      "underline",
+                                      "strike",
+                                      "mark",
+                                      "code",
+                                      "link"
+                                    ]
+                                  }
+                                },
+                                "href": {
+                                  "type": "string"
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "enum": [
+                                    "ink",
+                                    "sage",
+                                    "clay",
+                                    "sky",
+                                    "blush",
+                                    "mist"
+                                  ]
+                                },
+                                "refs": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "t"
+                              ],
+                              "additionalProperties": true
+                            }
+                          },
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "propertyNames": {
+                        "minLength": 1
+                      }
+                    },
+                    "page": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "restore_row": {
+                      "type": "object",
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "row_id",
+                    "after_row_id",
+                    "props"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "table.row_delete"
+                    },
+                    "row_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "row_id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "table.row_move"
+                    },
+                    "row_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "after_row_id": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "row_id",
+                    "after_row_id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "table.property_insert"
+                    },
+                    "property": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 128
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "color": {
+                                "type": "string",
+                                "enum": [
+                                  "ink",
+                                  "sage",
+                                  "clay",
+                                  "sky",
+                                  "blush",
+                                  "mist"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "additionalProperties": true
+                          }
+                        },
+                        "width": {
+                          "type": "number"
+                        },
+                        "align": {
+                          "type": "string",
+                          "enum": [
+                            "leading",
+                            "center",
+                            "trailing"
+                          ]
+                        },
+                        "rev": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "type"
+                      ],
+                      "additionalProperties": true
+                    },
+                    "after_property_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "values": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "t": {
+                                  "type": "string"
+                                },
+                                "marks": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "enum": [
+                                      "bold",
+                                      "italic",
+                                      "underline",
+                                      "strike",
+                                      "mark",
+                                      "code",
+                                      "link"
+                                    ]
+                                  }
+                                },
+                                "href": {
+                                  "type": "string"
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "enum": [
+                                    "ink",
+                                    "sage",
+                                    "clay",
+                                    "sky",
+                                    "blush",
+                                    "mist"
+                                  ]
+                                },
+                                "refs": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "t"
+                              ],
+                              "additionalProperties": true
+                            }
+                          },
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "propertyNames": {
+                        "minLength": 1,
+                        "maxLength": 128
+                      }
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "property",
+                    "after_property_id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "table.property_update"
+                    },
+                    "property_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "expected_rev": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "patch": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 128
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "color": {
+                                "type": "string",
+                                "enum": [
+                                  "ink",
+                                  "sage",
+                                  "clay",
+                                  "sky",
+                                  "blush",
+                                  "mist"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "additionalProperties": true
+                          },
+                          "maxItems": 64
+                        },
+                        "width": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "align": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "leading",
+                                "center",
+                                "trailing"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "restore_values": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "t": {
+                                  "type": "string"
+                                },
+                                "marks": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "enum": [
+                                      "bold",
+                                      "italic",
+                                      "underline",
+                                      "strike",
+                                      "mark",
+                                      "code",
+                                      "link"
+                                    ]
+                                  }
+                                },
+                                "href": {
+                                  "type": "string"
+                                },
+                                "color": {
+                                  "type": "string",
+                                  "enum": [
+                                    "ink",
+                                    "sage",
+                                    "clay",
+                                    "sky",
+                                    "blush",
+                                    "mist"
+                                  ]
+                                },
+                                "refs": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "t"
+                              ],
+                              "additionalProperties": true
+                            }
+                          },
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "propertyNames": {
+                        "minLength": 1,
+                        "maxLength": 128
+                      }
+                    },
+                    "option_remap": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "propertyNames": {
+                        "minLength": 1,
+                        "maxLength": 128
+                      }
+                    },
+                    "expected_source_digest": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$",
+                      "description": "For a type change, carry the property's source_digest from kept_table_read; changed values or a missing digest are refused as stale_preview. Read again before retrying."
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "property_id",
+                    "expected_rev",
+                    "patch"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "table.property_delete"
+                    },
+                    "property_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "expected_rev": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "property_id",
+                    "expected_rev"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "table.property_move"
+                    },
+                    "property_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "expected_rev": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "after_property_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "property_id",
+                    "expected_rev",
+                    "after_property_id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "table.view_create"
+                    },
+                    "view": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "filters": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 128
+                            },
+                            "match": {
+                              "type": "string",
+                              "enum": [
+                                "all",
+                                "any"
+                              ]
+                            },
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 128
+                                      },
+                                      "match": {
+                                        "type": "string",
+                                        "enum": [
+                                          "all",
+                                          "any"
+                                        ]
+                                      },
+                                      "items": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "id": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 128
+                                            },
+                                            "property_id": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 128
+                                            },
+                                            "operator": {
+                                              "type": "string",
+                                              "enum": [
+                                                "contains",
+                                                "does_not_contain",
+                                                "is",
+                                                "is_not",
+                                                "is_empty",
+                                                "is_not_empty",
+                                                "equals",
+                                                "does_not_equal",
+                                                "greater_than",
+                                                "less_than",
+                                                "greater_than_or_equal",
+                                                "less_than_or_equal",
+                                                "between",
+                                                "on",
+                                                "before",
+                                                "after",
+                                                "on_or_before",
+                                                "on_or_after",
+                                                "contains_any",
+                                                "contains_all",
+                                                "contains_none",
+                                                "checked",
+                                                "unchecked"
+                                              ]
+                                            },
+                                            "value": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "from": {
+                                                      "type": "string"
+                                                    },
+                                                    "to": {
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "from",
+                                                    "to"
+                                                  ],
+                                                  "additionalProperties": false
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "property_id",
+                                            "operator"
+                                          ],
+                                          "additionalProperties": true
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "match",
+                                      "items"
+                                    ],
+                                    "additionalProperties": true
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 128
+                                      },
+                                      "property_id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 128
+                                      },
+                                      "operator": {
+                                        "type": "string",
+                                        "enum": [
+                                          "contains",
+                                          "does_not_contain",
+                                          "is",
+                                          "is_not",
+                                          "is_empty",
+                                          "is_not_empty",
+                                          "equals",
+                                          "does_not_equal",
+                                          "greater_than",
+                                          "less_than",
+                                          "greater_than_or_equal",
+                                          "less_than_or_equal",
+                                          "between",
+                                          "on",
+                                          "before",
+                                          "after",
+                                          "on_or_before",
+                                          "on_or_after",
+                                          "contains_any",
+                                          "contains_all",
+                                          "contains_none",
+                                          "checked",
+                                          "unchecked"
+                                        ]
+                                      },
+                                      "value": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "from": {
+                                                "type": "string"
+                                              },
+                                              "to": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "from",
+                                              "to"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "property_id",
+                                      "operator"
+                                    ],
+                                    "additionalProperties": true
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "match",
+                            "items"
+                          ],
+                          "additionalProperties": true
+                        },
+                        "sorts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "property_id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 128
+                              },
+                              "direction": {
+                                "type": "string",
+                                "enum": [
+                                  "ascending",
+                                  "descending"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "property_id",
+                              "direction"
+                            ],
+                            "additionalProperties": true
+                          },
+                          "maxItems": 3
+                        },
+                        "group_by": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "property_id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                },
+                                "show_empty": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "property_id",
+                                "show_empty"
+                              ],
+                              "additionalProperties": true
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "visible_property_ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          }
+                        },
+                        "property_order": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          }
+                        },
+                        "rev": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "kind",
+                        "filters",
+                        "sorts",
+                        "group_by",
+                        "visible_property_ids",
+                        "property_order"
+                      ],
+                      "additionalProperties": true
+                    },
+                    "after_view_id": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 128
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "view"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "table.view_update"
+                    },
+                    "view_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "expected_rev": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "view": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64
+                        },
+                        "filters": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 128
+                            },
+                            "match": {
+                              "type": "string",
+                              "enum": [
+                                "all",
+                                "any"
+                              ]
+                            },
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 128
+                                      },
+                                      "match": {
+                                        "type": "string",
+                                        "enum": [
+                                          "all",
+                                          "any"
+                                        ]
+                                      },
+                                      "items": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "id": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 128
+                                            },
+                                            "property_id": {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 128
+                                            },
+                                            "operator": {
+                                              "type": "string",
+                                              "enum": [
+                                                "contains",
+                                                "does_not_contain",
+                                                "is",
+                                                "is_not",
+                                                "is_empty",
+                                                "is_not_empty",
+                                                "equals",
+                                                "does_not_equal",
+                                                "greater_than",
+                                                "less_than",
+                                                "greater_than_or_equal",
+                                                "less_than_or_equal",
+                                                "between",
+                                                "on",
+                                                "before",
+                                                "after",
+                                                "on_or_before",
+                                                "on_or_after",
+                                                "contains_any",
+                                                "contains_all",
+                                                "contains_none",
+                                                "checked",
+                                                "unchecked"
+                                              ]
+                                            },
+                                            "value": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "from": {
+                                                      "type": "string"
+                                                    },
+                                                    "to": {
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "from",
+                                                    "to"
+                                                  ],
+                                                  "additionalProperties": false
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "property_id",
+                                            "operator"
+                                          ],
+                                          "additionalProperties": true
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "match",
+                                      "items"
+                                    ],
+                                    "additionalProperties": true
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 128
+                                      },
+                                      "property_id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 128
+                                      },
+                                      "operator": {
+                                        "type": "string",
+                                        "enum": [
+                                          "contains",
+                                          "does_not_contain",
+                                          "is",
+                                          "is_not",
+                                          "is_empty",
+                                          "is_not_empty",
+                                          "equals",
+                                          "does_not_equal",
+                                          "greater_than",
+                                          "less_than",
+                                          "greater_than_or_equal",
+                                          "less_than_or_equal",
+                                          "between",
+                                          "on",
+                                          "before",
+                                          "after",
+                                          "on_or_before",
+                                          "on_or_after",
+                                          "contains_any",
+                                          "contains_all",
+                                          "contains_none",
+                                          "checked",
+                                          "unchecked"
+                                        ]
+                                      },
+                                      "value": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "from": {
+                                                "type": "string"
+                                              },
+                                              "to": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "from",
+                                              "to"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "property_id",
+                                      "operator"
+                                    ],
+                                    "additionalProperties": true
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "match",
+                            "items"
+                          ],
+                          "additionalProperties": true
+                        },
+                        "sorts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "property_id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 128
+                              },
+                              "direction": {
+                                "type": "string",
+                                "enum": [
+                                  "ascending",
+                                  "descending"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "property_id",
+                              "direction"
+                            ],
+                            "additionalProperties": true
+                          },
+                          "maxItems": 3
+                        },
+                        "group_by": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "property_id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                },
+                                "show_empty": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "property_id",
+                                "show_empty"
+                              ],
+                              "additionalProperties": true
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "visible_property_ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          }
+                        },
+                        "property_order": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          }
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "kind",
+                        "filters",
+                        "sorts",
+                        "group_by",
+                        "visible_property_ids",
+                        "property_order"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "view_id",
+                    "expected_rev",
+                    "view"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "table.view_delete"
+                    },
+                    "view_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "expected_rev": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "view_id",
+                    "expected_rev"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 25
+          }
+        },
+        "required": [
+          "note_id",
+          "table_id",
+          "operation_id",
+          "commands"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "kept_get_weight_trend",
       "title": "Get the weight trend",
       "description": "Read the user's weight readings over a date range, with Monday-based weekly averages already computed. Use this for questions about weight progress. Day-to-day swings can mislead, so prefer the weekly average. Ranges longer than 370 days are refused rather than silently truncated.",
@@ -3938,7 +6158,7 @@
     {
       "name": "kept_get_habit_history",
       "title": "Get habit history",
-      "description": "Read the user's habit log over a date range with per-habit adherence already calculated. Pass a habit_id for one habit or omit it for all. Adherence uses days with log rows, so compare logged_days with the range before treating an unlogged day as a miss.",
+      "description": "Read the user's habit history over a date range with per-habit adherence and planned rest days. Pass a habit_id for one habit or omit it for all. Adherence uses logged days. Planned rest days are excluded, and unlogged days have no recorded outcome. Use the returned coverage dates.",
       "requiredScopes": [
         "habits:read"
       ],
@@ -4429,6 +6649,435 @@
           "decision",
           "parameter_hash"
         ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_get_goal_markdown",
+      "title": "Read a goal plan",
+      "description": "Read one owned goal as Markdown from its goal row, authored plan note, tracker entries, and milestone rows. Projected tracker data is never parsed back out of note text.",
+      "requiredScopes": [
+        "goals:read"
+      ],
+      "annotations": {
+        "title": "Read a goal plan",
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "goal_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "goal_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_log_goal_entry",
+      "title": "Log goal progress",
+      "description": "Record one progress entry for an owned goal with a caller-persisted client id for retry deduplication. Health samples are not copied into goal entries.",
+      "requiredScopes": [
+        "goals:write"
+      ],
+      "annotations": {
+        "title": "Log goal progress",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "goal_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "value": {
+            "type": "number"
+          },
+          "observed_on": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 280
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "client_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "goal_id",
+          "value",
+          "client_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_complete_goal_milestone",
+      "title": "Complete a goal milestone",
+      "description": "Complete the next or a named milestone on an owned goal. The server revalidates goal and milestone ownership before changing one row.",
+      "requiredScopes": [
+        "goals:write"
+      ],
+      "annotations": {
+        "title": "Complete a goal milestone",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "goal_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "milestone_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "goal_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_build_goal",
+      "title": "Build a goal",
+      "description": "Stage a goal plan, preview the exact blueprint and Keeping rows, confirm the owner-bound atomic commit, or undo that committed plan by plan id.",
+      "requiredScopes": [
+        "goals:write"
+      ],
+      "annotations": {
+        "title": "Build a goal",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_create_note_folder",
+      "title": "Create note folder",
+      "description": "Create a root or subfolder using the catalogRevision from kept_list_note_folders. Supply parentId null for a root and persist the idempotencyKey for retries. Available when Notes discovery is enabled.",
+      "requiredScopes": [
+        "notes:write"
+      ],
+      "annotations": {
+        "title": "Create note folder",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9:_-]+$"
+          },
+          "catalogRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "parentId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "idempotencyKey",
+          "catalogRevision",
+          "name",
+          "parentId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_update_note_folder",
+      "title": "Update note folder",
+      "description": "Rename or reparent a note folder using its expectedRevision and a persistent idempotencyKey. In request, omit parentId to preserve it or supply null to unnest. System folders cannot change. Available when Notes discovery is enabled.",
+      "requiredScopes": [
+        "notes:write"
+      ],
+      "annotations": {
+        "title": "Update note folder",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "folderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "request": {
+            "type": "object",
+            "properties": {
+              "idempotencyKey": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9:_-]+$"
+              },
+              "expectedRevision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "parentId": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "idempotencyKey",
+              "expectedRevision"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "folderId",
+          "request"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_tidy_notes",
+      "title": "Tidy notes",
+      "description": "Tidy now: notes find their place through the same immediate filing pass as Notes. Omit scope for eligible notes or use selected noteIds for explicit reorganization. Returns the receipt with Undo; no preview or Apply step. Requires Notes organization and request-authorized Intelligence.",
+      "requiredScopes": [
+        "notes:write"
+      ],
+      "annotations": {
+        "title": "Tidy notes",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "default"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "selected"
+                  },
+                  "noteIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "minItems": 1,
+                    "maxItems": 200
+                  }
+                },
+                "required": [
+                  "kind",
+                  "noteIds"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_list_note_filing_receipts",
+      "title": "List note filing receipts",
+      "description": "Read the latest 50 note filing receipts and their current outcomes. This read starts no filing and requires no cloud permission. Available when Notes organization is enabled.",
+      "requiredScopes": [
+        "notes:read"
+      ],
+      "annotations": {
+        "title": "List note filing receipts",
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_get_note_filing_receipt",
+      "title": "Read note filing receipt",
+      "description": "Read one owner-scoped note filing receipt by receiptId, including placements and later Undo conflicts. Requires no cloud permission. Available when Notes organization is enabled.",
+      "requiredScopes": [
+        "notes:read"
+      ],
+      "annotations": {
+        "title": "Read note filing receipt",
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "receiptId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "receiptId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_undo_note_filing",
+      "title": "Undo note filing",
+      "description": "Undo note filing with a persistent idempotencyKey. Only automatic receipts allow destinationFolderId for one destination; explicit null selects unfiled. Omit it for the whole receipt, including manual receipts. Later edits survive and cloud permission is not required. Available when Notes organization is enabled.",
+      "requiredScopes": [
+        "notes:write"
+      ],
+      "annotations": {
+        "title": "Undo note filing",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "receiptId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9:_-]+$"
+          },
+          "destinationFolderId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "receiptId",
+          "idempotencyKey"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "kept_list_notes_needing_filing",
+      "title": "List notes needing filing",
+      "description": "Read up to 200 current note IDs needing filing. Uncertain notes stay where they are. This read never starts Tidy, extracts content, or moves notes. Available when Notes organization is enabled.",
+      "requiredScopes": [
+        "notes:read"
+      ],
+      "annotations": {
+        "title": "List notes needing filing",
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "defaultOff": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
         "additionalProperties": false
       }
     }
