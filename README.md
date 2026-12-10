@@ -84,14 +84,15 @@ with dynamic client registration, no pre-shared credentials.
 
 ## What's inside
 
-The consumer catalog this plugin documents is **80 tools** available by default and an
-**86-tool** full catalog when both gated families are on.
+The unpublished consumer catalog contains **87 tools** in the default registry and **109** in the full source registry. Use the signed-in connection’s tool list to determine which actions are available.
 
 Five Cloud Agents job tools appear only when the distinct server flag
 `FEATURE_CLOUD_AGENTS_MCP` is the literal `1`. `kept_search_docs` appears only when
 product-documentation search is enabled for that account. Turning on the Kept web Cloud
 Agents beta does not expose those job tools here. A gated name that is off fails as
 `unknown_tool`, the same code as a tool that does not exist.
+
+Accounts with Notes discovery see folder creation and editing. Notes organization adds Tidy, filing receipts, Undo and the filing queue. Tables read and edit require a deployment with Tables enabled. Goal auto-link adds Unlink, and Memory lifecycle adds confirmation after explicit suggested-memory recall. The Goal Builder and Activity names are reserved in the source registry.
 
 Longitudinal weight, sleep, mood, and personal metric history require a separate
 `health:read` grant. It is not in the default read-and-capture bundle and not in Full
@@ -106,9 +107,7 @@ Exact names, scopes, and input fields are pinned in
 [`catalog/consumer-mcp.json`](catalog/consumer-mcp.json).
 
 Authenticated discovery on September 8, 2026 verified all 80 default tool
-descriptors against the deployed consumer server. The six optional tools stayed
-gated; the 86 count describes the full source catalog. See the
-[discovery receipt](catalog/deployment-verification.json).
+descriptors against the deployed consumer server. The historical run covered the earlier 86-tool source registry. The new candidate awaits authenticated discovery. [September receipt](catalog/deployment-verification-2026-09-08.json).
 
 | Group | Tools |
 | --- | --- |
@@ -124,6 +123,15 @@ gated; the 86 count describes the full source catalog. See the
 | Calendar depth | `kept_event_details` `kept_get_event_guests` `kept_invite_to_event` `kept_rsvp_event` `kept_move_event_to_calendar` `kept_find_free_slots` |
 | Trends | `kept_get_weight_trend` `kept_get_sleep_range` `kept_get_mood_range` `kept_get_habit_history` `kept_get_metric_series` `kept_search_tasks` |
 | Product docs (gated) | `kept_search_docs` |
+| Today plan and comments | `kept_today_close_plan` `kept_today_reopen_plan` `kept_priority_comment_add` |
+| Notes subpages and collaboration | `kept_create_subpage` `kept_list_note_children` `kept_list_shared_notes` `kept_list_note_collaborators` |
+| Goal Builder (reserved) | `kept_build_goal` `kept_complete_goal_milestone` `kept_get_goal_markdown` `kept_log_goal_entry` |
+| Activity (reserved) | `kept_list_activity` |
+| Tables (deployment) | `kept_table_edit` `kept_table_read` |
+| Folder discovery (account) | `kept_create_note_folder` `kept_update_note_folder` |
+| Note organization (account) | `kept_get_note_filing_receipt` `kept_list_note_filing_receipts` `kept_list_notes_needing_filing` `kept_tidy_notes` `kept_undo_note_filing` |
+| Goal links (account) | `kept_unlink_goal_item` |
+| Memory review (account) | `kept_confirm_memory` |
 | Cloud Agents (gated) | `kept_create_job` `kept_get_job` `kept_list_jobs` `kept_get_run_events` `kept_submit_approval` |
 
 `kept` skill: capture-first, the daily flow, which note-search tool fits which question,
