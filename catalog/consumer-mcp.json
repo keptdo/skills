@@ -1,5 +1,5 @@
 {
-  "unpublished": true,
+  "unpublished": false,
   "surface": "consumer",
   "endpoint": "https://mcp.kept.do/mcp",
   "notEndpoint": "https://mcp.enterprise.kept.do/mcp",
@@ -139,7 +139,7 @@
     "kept_reorder_habit_groups"
   ],
   "source": {
-    "commit": "24327d837798cd8418f168752dac0daefd6d5982",
+    "commit": "fafcc0944785ba9f2dd1f0bcb91091fddbd2d8dc",
     "filesMatchCommit": true,
     "note": "Every catalog input matches this commit; deployed discovery is verified separately.",
     "files": {
@@ -7081,5 +7081,6 @@
         "additionalProperties": false
       }
     }
-  ]
+  ],
+  "deploymentVerification": "catalog/deployment-verification.json"
 }

@@ -84,7 +84,7 @@ with dynamic client registration, no pre-shared credentials.
 
 ## What's inside
 
-The unpublished consumer catalog contains **87 tools** in the default registry and **109** in the full source registry. Use the signed-in connection’s tool list to determine which actions are available.
+The consumer catalog exposes **87 tools** by default. The source registry contains **109**, including tools governed by account and deployment settings. Use the signed-in connection’s tool list to determine which actions are available.
 
 Five Cloud Agents job tools appear only when the distinct server flag
 `FEATURE_CLOUD_AGENTS_MCP` is the literal `1`. `kept_search_docs` appears only when
@@ -106,8 +106,7 @@ catalog.
 Exact names, scopes, and input fields are pinned in
 [`catalog/consumer-mcp.json`](catalog/consumer-mcp.json).
 
-Authenticated discovery on September 8, 2026 verified all 80 default tool
-descriptors against the deployed consumer server. The historical run covered the earlier 86-tool source registry. The new candidate awaits authenticated discovery. [September receipt](catalog/deployment-verification-2026-09-08.json).
+On December 10, 2026, authenticated discovery matched all 87 default tool descriptions, schemas and annotations to the deployed release. A synthetic account granted profile read access for this check. [Deployment receipt](catalog/deployment-verification.json).
 
 | Group | Tools |
 | --- | --- |

@@ -18,6 +18,8 @@ function check(mutate) {
       copyFileSync(join(root, file), join(fixture, file));
     }
     const catalog = structuredClone(source);
+    // Each fixture chooses its publication state independently of the checked-in snapshot.
+    delete catalog.deploymentVerification;
     const canonical = x => Array.isArray(x) ? `[${x.map(canonical)}]` : x && typeof x === "object"
       ? `{${Object.keys(x).sort().map(k => JSON.stringify(k) + ":" + canonical(x[k])).join(",")}}` : JSON.stringify(x);
     const wire = source.tools.filter(t => !t.defaultOff).map(({name,description,inputSchema,annotations}) =>
